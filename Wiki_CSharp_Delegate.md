@@ -26,7 +26,28 @@ delegate T BinaryOperator<T>(T left, T right)
 | void | T | `public delegate void Action<in T>(T obj)` |
 | TResult | なし | `public delegate TResult Func<out TResult>()` |
 | TResult | T | `public delegate TResult Func<in T, out TResult>(T arg)` |
-+ Tは, max16個まで用意されている
++ Tはmax16個まで用意されている
 + デリゲート名やパラメータ名に意図を米たい場合だけ, 自分でデリゲートを定義する
 
 ## System.Delegate型
+| 式 | 意味 | 内容 |
+| :-- | :-- | :-- |
+| *.Method | プロパティ | メソッド情報 |
+| *.Target | プロパティ | 参照先インスタンス or null (staticメソッド) |
+| *.Combine() | メソッド | 2つのメソッドを結合して, マルチキャストデリゲート |
+| *.Remove() | メソッド | マルチデリゲートからデリゲートを取り除く |
+```
+using System;
+
+static void Main()
+{
+  Func<int, int, int> f = Add;
+  Console.WriteLine(f(2,3));
+}
+
+static int Add(int x, int y)
+{
+  return x * y;
+}
+```
+
