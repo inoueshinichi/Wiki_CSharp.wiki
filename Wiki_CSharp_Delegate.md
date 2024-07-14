@@ -1,0 +1,32 @@
+# C# デリゲート
+
+## 参考
++
++
+
+## デリゲート
++ メソッドを参照する変数を作るための型
++ コールバックオブジェクトの型
++ C++の関数ポインターとほぼ同じ
++ すべてのデリゲート型は, 暗黙的にDelegateクラスを継承する
++ ラムダ式で置き換え可能
++ `修飾子 delegate 型名 or void デリゲート名<型パラメータ>(パラメータリスト) 型パラメータの制約`
+```
+// e.g.
+delegate T BinaryOperator<T>(T left, T right)
+```
+
+## 汎用デリゲート
++ ActionとFunc
+
+### 汎用デリゲート一覧
+| 戻り値 | 引数 | 式 |
+| :-- | :-- | :-- |
+| void | なし | `public delegate void Action()` |
+| void | T | `public delegate void Action<in T>(T obj)` |
+| TResult | なし | `public delegate TResult Func<out TResult>()` |
+| TResult | T | `public delegate TResult Func<in T, out TResult>(T arg)` |
++ Tは, max16個まで用意されている
++ デリゲート名やパラメータ名に意図を米たい場合だけ, 自分でデリゲートを定義する
+
+## System.Delegate型
