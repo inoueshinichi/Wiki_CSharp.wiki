@@ -41,3 +41,39 @@
 
 ## extern
 + 外部メソッド
+
+## ref
++ 参照マークヒント
++ 実引数/仮引数の両方に必要
+```
+using System;
+
+int a = 0;
+
+void f(ref int a) {
+ a = 10;
+}
+
+f(ref a);
+
+ConsoleWrite('a = ${a}'); // a = 10
+```
+
+## out
++ 関数スコープを抜けるまでに必ず値を代入することを約束するマーク
++ 仮引数に必要
+```
+using System;
+
+int b = 0;
+
+void f(ref out b) {
+  ...
+  b = 20;
+} 
+
+f(ref b);
+
+ConsoleWrite('b = ${b}'); // a = 20
+```
+
