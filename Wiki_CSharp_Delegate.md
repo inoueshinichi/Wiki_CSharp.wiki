@@ -36,6 +36,8 @@ delegate T BinaryOperator<T>(T left, T right)
 | *.Target | プロパティ | 参照先インスタンス or null (staticメソッド) |
 | *.Combine() | メソッド | 2つのメソッドを結合して, マルチキャストデリゲート |
 | *.Remove() | メソッド | マルチデリゲートからデリゲートを取り除く |
+
+### 例1
 ```
 using System;
 
@@ -48,6 +50,43 @@ static void Main()
 static int Add(int x, int y)
 {
   return x * y;
+}
+```
+
+### 例2
+```
+using System;
+
+class RangeChecker
+{
+  public int Min { get; set; }
+  public int Max { get; set; }
+  public bool Check(int i)
+  {
+    return i >= Min && i <= Max;
+  }
+}
+
+// 現在
+static void Main()
+{
+  var c = new RangeChecker { Min = 5, Max = 10; };
+  Func<int, bool> f = c.Check; 
+  Console.WriteLine(f(8));
+}
+
+// 旧来
+delegate int BinaryOperator(int x, int y);
+
+static int Add(int x, int y) 
+{
+  return x + y;
+}
+
+static void Main()
+{
+  BinaryOperator f = new BinaryOperator(Add);
+  Console.WriteLine(f(2,3));
 }
 ```
 
