@@ -154,3 +154,34 @@ class Program
   }
 }
 ```
+
+## 匿名関数
++ JavaScriptの匿名関数と同じ
++ ラムダ式を適用できる
++ ラムダ式を使うと型推論が働く
+
+```
+// ラムダ式による型推移論
+Func<int,int> a = x => x * x; // ラムダ式
+Func<int,int> b = (int x) => x + x; // ラムダ式
+Action<int,int> c = (int x, int y) => Console.WriteLine(x+y); // ラムダ式
+Action f = () => Console.WriteLine("Lambda Function");
+
+// 匿名メソッド方式(delegateキーワードがつく)
+Func<int,int> g = delegate(int x) { return x*x; } // 匿名メソッド式
+
+// カスタムデリゲート + 匿名メソッド式
+public delegate T MyDelegateMethod<T>(T x, T y);
+MyDelegateMethod cbDelFunc = delegate(int x, int y) { return x + y; }
+```
+
+## ラムダ式
++ 代入先がExpression型(System.Ling.Expressions)の場合, デリゲートではなく, 式ツリーにコンパイルされる
+```
+Expression<Func<int,int>> f = x => x*x;
+f.Body.NodeType; // Multiply
+f.Parameters[0].Name; // x
+```
+
+
+
