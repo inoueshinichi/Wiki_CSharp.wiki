@@ -42,6 +42,35 @@ Class MyClass
   [MyClassAttrib] int Y { get; set; } // プロパティ
   [MyClassAttrib] int MyMethod([MyClassAttrib] int x) { return x; } // メソッド
 }
+
+// e.g.
+// Conditional属性をつけたメソッドを使うことで
+// #defineプリプロセッサで特定のシンボルが定義されているときだけ実行されるメソッドを定義できる
+
+# define TEST
+using System;
+using System.Diagnostics;
+
+class Program
+{
+  static void Main(string[] args)
+  {
+    ConditionalMethod();
+  }
+  
+  [Conditional("TEST")]
+  static void ConditionalMethod()
+  {
+    Console.WriteLine("`#define TEST`があれば実行される");
+  }
+}
 ```
+
+### System.Runtime.CompileServices.IndexerNameAttribute
++ インデクサーを持たない言語からC#で定義したインデクサーにアクセスするためのメソッド名を定義する
+
+### System.Runtime.InteropServices.DllImportAttribute
++ Win32APIなどのDllからメソッドをインポートする
+
 
 
