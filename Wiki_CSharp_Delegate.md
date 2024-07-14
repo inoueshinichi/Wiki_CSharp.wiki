@@ -112,3 +112,45 @@ static void Main()
   }
 }
 ```
+
+## デリゲートの非同期呼び出し
++ C#4.0以降, Taskがメイン
++ BeginInvoke() : 開始
++ endInvoke() : 待ち&結果取得
+
+```
+// C#4.0以前のやり方の例
+using System;
+using System.Threading;
+
+class Program
+{
+  // ワーカースレッドで起動
+  static void Worker(int id)
+  {
+    for (int i=0; i<3; i++)
+    {
+      Thread.Sleep(100); // 100ms
+      Console.WriteLine("ID: ${id}, i=${i}");
+    }
+  }
+
+  // メインスレッド
+  static void Main()
+  {
+    // デリゲートの登録
+    Action<int> d1 = Worker;
+    Action<int> d2 = Worker;
+  
+    // スレッドプールにデリゲートを投げる
+    var r1 = d1.BeginInvoke(1, null, null);
+    var r2 = d2.BeginInvoke(2, null, null);
+  
+    // 非同期なのですぐにここに到達する
+  
+    // 待ち & 結果取得
+    d1.EndInvoke();
+    d2.EndInvoke();
+  }
+}
+```
