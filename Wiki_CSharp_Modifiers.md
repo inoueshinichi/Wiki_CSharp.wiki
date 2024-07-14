@@ -77,3 +77,8 @@ f(ref b);
 ConsoleWrite('b = ${b}'); // a = 20
 ```
 
+## 名前付き引数渡し
+```
+// 名前付き引数
+void namedFunc(x:1, y:1);
+```
