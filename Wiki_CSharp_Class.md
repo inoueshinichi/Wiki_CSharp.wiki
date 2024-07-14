@@ -33,6 +33,12 @@ class AccessorSample
     public get { return _Y; }
   }
 
+  // get:OK, set: NO
+  public double SquaredX
+  {
+    get { return X * X; }
+  }
+
   // 自動実装プロパティ
   public float Z { get; set; }
 }
