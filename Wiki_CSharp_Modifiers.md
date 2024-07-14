@@ -41,6 +41,16 @@
 
 ## extern
 + 外部メソッド
++ メソッド本体の実装がアセンブリの外側から与えられる
+```
+e.g. アンマネージのDLL(C/C++実装)を呼び出す
+
+class Program
+{
+  [DllImport]
+  extern static <RetType> func(<ArgType>);
+}
+```
 
 ## ref
 + 参照マークヒント
