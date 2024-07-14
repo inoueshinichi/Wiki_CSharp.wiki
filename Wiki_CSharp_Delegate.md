@@ -76,7 +76,7 @@ static void Main()
 }
 
 // 旧来
-delegate int BinaryOperator(int x, int y);
+delegate int BinaryOperator(int x, int y); // デリゲート(C/C++でいう関数ポインタ型の定義)
 
 static int Add(int x, int y) 
 {
@@ -90,3 +90,25 @@ static void Main()
 }
 ```
 
+## マルチキャストデリゲート
++ デリゲート関数をStackできる機能
++ Observerパターンと同じ
+
+```
+static void A_Func() { Console.WriteLine('A Func'); }
+static void B_Func() { Console.WriteLine('B Func'); }
+static void C_Func() { Console.WriteLine('C Func'); }
+
+static void Main()
+{
+  Action d = A;
+  d += B;
+  d += C;
+  d -= C;
+  // A,B
+  if (d != null) 
+  {
+    d(); // 2つのメソッド(A,B)が逐次実行
+  }
+}
+```
